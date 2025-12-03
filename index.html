@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Explained - Liberty Electronics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .main-container {
+            max-width: 1600px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1976d2, #0d47a1);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            background: #0a1929;
+            padding: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav button {
+            background: #1976d2;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        nav button:hover {
+            background: #1565c0;
+            transform: translateY(-2px);
+        }
+
+        nav button.active {
+            background: #64b5f6;
+        }
+
+        .content-wrapper {
+            display: none;
+        }
+
+        .content-wrapper.active {
+            display: block;
+        }
+
+        .split-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+        }
+
+        .left-panel {
+            background: #f8f9fa;
+            padding: 30px;
+            overflow-y: auto;
+            max-height: 800px;
+            border-right: 3px solid #1976d2;
+        }
+
+        .right-panel {
+            background: #1e1e1e;
+            padding: 30px;
+            overflow-y: auto;
+            max-height: 800px;
+            position: relative;
+        }
+
+        .explanation-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .explanation-section:last-child {
+            border-bottom: none;
+        }
+
+        .explanation-section h2 {
+            color: #0a1929;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .explanation-section h3 {
+            color: #1976d2;
+            font-size: 1.3rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .explanation-section p {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .explanation-section ul {
+            margin-left: 25px;
+            color: #555;
+        }
+
+        .explanation-section li {
+            margin-bottom: 8px;
+        }
+
+        .highlight {
+            background: #e3f2fd;
+            padding: 15px;
+            border-left: 4px solid #1976d2;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .highlight strong {
+            color: #0d47a1;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            border: 2px solid #404040;
+        }
+
+        .code-comment {
+            color: #6a9955;
+            font-style: italic;
+        }
+
+        .code-keyword {
+            color: #569cd6;
+        }
+
+        .code-function {
+            color: #dcdcaa;
+        }
+
+        .code-string {
+            color: #ce9178;
+        }
+
+        .code-number {
+            color: #b5cea8;
+        }
+
+        .code-tag {
+            color: #4ec9b0;
+        }
+
+        .label {
+            display: inline-block;
+            background: #1976d2;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .scroll-indicator {
+            text-align: center;
+            padding: 10px;
+            background: #fff3cd;
+            color: #856404;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 1024px) {
+            .split-container {
+                grid-template-columns: 1fr;
+            }
+
+            .right-panel {
+                border-top: 3px solid #1976d2;
+                border-right: none;
+                max-height: 500px;
+            }
+
+            .left-panel {
+                border-right: none;
+                max-height: 600px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            nav button {
+                font-size: 0.85rem;
+                padding: 8px 15px;
+            }
+
+            .left-panel, .right-panel {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <header>
+            <h1>📚 JavaScript Code Explanation</h1>
+            <p>Liberty Electronics - Line by Line Breakdown</p>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" data-page="home">🏠 Home Page</button>
+            <button class="nav-btn" data-page="products">🛍️ Products Page</button>
+            <button class="nav-btn" data-page="contact">📞 Contact Page</button>
+            <button class="nav-btn" data-page="about">ℹ️ About Page</button>
+            <button class="nav-btn" data-page="checkout">💳 Checkout Page</button>
+        </nav>
+
+        <div class="scroll-indicator">
+            ⬅️ Explanation on LEFT | Code on RIGHT ➡️ | Scroll panels independently
+        </div>
+
+        <!-- HOME PAGE -->
+        <div class="content-wrapper active" id="home">
+            <div class="split-container">
+                <div class="left-panel">
+                    <div class="explanation-section">
+                        <h2>🏠 Home Page JavaScript</h2>
+                        
+                        <h3>1️⃣ Initialize AOS Library</h3>
+                        <p><strong>What is AOS?</strong> AOS means "Animate On Scroll" - it's a library that makes elements appear with animations when you scroll to them.</p>
+                        
+                        <div class="highlight">
+                            <strong>Purpose:</strong> This code starts the animation system
+                        </div>
+                        
+                        <p><strong>Parameters Explained:</strong></p>
+                        <ul>
+                            <li><strong>duration: 1000</strong> - Each animation takes 1 second (1000 milliseconds)</li>
+                            <li><strong>once: true</strong> - Animation plays only once, not every time you scroll back</li>
+                        </ul>
+
+                        <h3>2️⃣ Custom Cursor Setup</h3>
+                        <p><strong>What are these elements?</strong></p>
+                        <ul>
+                            <li><strong>cursor</strong> - The main dot that follows your mouse</li>
+                            <li><strong>cursor-follower</strong> - A larger circle that follows slower, creating a trail effect</li>
+                        </ul>
+                        
+                        <p><strong>How it works:</strong> JavaScript finds these elements in HTML using querySelector, storing them in variables for later use.</p>
+
+                        <h3>3️⃣ Mouse Movement Tracking</h3>
+                        <p><strong>Event Listener Explained:</strong></p>
+                        <ul>
+                            <li><strong>document</strong> - The entire webpage</li>
+                            <li><strong>addEventListener</strong> - A function that "listens" for events</li>
+                            <li><strong>'mousemove'</strong> - Triggers every time mouse moves</li>
+                            <li><strong>(e)</strong> - Event object containing mouse position data</li>
+                        </ul>
+
+                        <div class="highlight">
+                            <strong>Result:</strong> Both cursor elements move to wherever your mouse goes, creating a custom cursor effect
+                        </div>
+
+                        <h3>4️⃣ Hover Effects on Elements</h3>
+                        <p><strong>What is querySelectorAll?</strong> It finds ALL elements that match (not just one).</p>
+                        
+                        <p><strong>Selected elements include:</strong></p>
+                        <ul>
+                            <li>All links (a tags)</li>
+                            <li>All buttons</li>
+                            <li>Cards and other interactive elements</li>
+                        </ul>
+
+                        <h3>5️⃣ Mouse Enter Effect</h3>
+                        <p><strong>When you hover over an element:</strong></p>
+                        <ul>
+                            <li><strong>scale(1.5)</strong> - Cursor becomes 1.5x bigger</li>
+                            <li><strong>backgroundColor</strong> - Cursor becomes more visible (darker blue)</li>
+                            <li><strong>borderColor</strong> - Border color changes to match</li>
+                        </ul>
+
+                        <h3>6️⃣ Mouse Leave Effect</h3>
+                        <p><strong>When mouse moves away:</strong> All changes are reversed, returning cursor to normal size and color.</p>
+                        
+                        <div class="highlight">
+                            <strong>💡 Why do this?</strong> It gives users visual feedback, making the website feel more interactive and professional!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-panel">
+                    <div class="code-block">
+<span class="code-comment">// Initialize AOS (Animate On Scroll) library</span>
+<span class="code-tag">AOS</span>.<span class="code-function">init</span>({
+    <span class="code-tag">duration</span>: <span class="code-number">1000</span>, <span class="code-comment">// Animation speed in milliseconds</span>
+    <span class="code-tag">once</span>: <span class="code-keyword">true</span>,     <span class="code-comment">// Animate only once</span>
+});
+
+<span class="code-comment">// Select custom cursor elements from HTML</span>
+<span class="code-keyword">const</span> cursor = <span class="code-tag">document</span>.<span class="code-function">querySelector</span>(<span class="code-string">'.cursor'</span>);
+<span class="code-keyword">const</span> cursorFollower = <span class="code-tag">document</span>.<span class="code-function">querySelector</span>(<span class="code-string">'.cursor-follower'</span>);
+
+<span class="code-comment">// Track mouse movement across entire page</span>
+<span class="code-tag">document</span>.<span class="code-function">addEventListener</span>(<span class="code-string">'mousemove'</span>, (e) => {
+    <span class="code-comment">// Update main cursor position</span>
+    cursor.<span class="code-tag">style</span>.left = e.<span class="code-tag">clientX</span> + <span class="code-string">'px'</span>;
+    cursor.<span class="code-tag">style</span>.top = e.<span class="code-tag">clientY</span> + <span class="code-string">'px'</span>;
+    
+    <span class="code-comment">// Update follower cursor position</span>
+    cursorFollower.<span class="code-tag">style</span>.left = e.<span class="code-tag">clientX</span> + <span class="code-string">'px'</span>;
+    cursorFollower.<span class="code-tag">style</span>.top = e.<span class="code-tag">clientY</span> + <span class="code-string">'px'</span>;
+});
+
+<span class="code-comment">// Select all interactive elements</span>
+<span class="code-keyword">const</span> hoverElements = <span class="code-tag">document</span>.<span class="code-function">querySelectorAll</span>(
+    <span class="code-string">'a, button, .btn, .card, .carousel-indicators button'</span>
+);
+
+<span class="code-comment">// Add hover effects to each element</span>
+hoverElements.<span class="code-function">forEach</span>(element => {
+    
+    <span class="code-comment">// When mouse enters element</span>
+    element.<span class="code-function">addEventListener</span>(<span class="code-string">'mouseenter'</span>, () => {
+        <span class="code-comment">// Make cursor bigger</span>
+        cursor.<span class="code-tag">style</span>.transform = 
+            <span class="code-string">'translate(-50%, -50%) scale(1.5)'</span>;
+        cursor.<span class="code-tag">style</span>.backgroundColor = 
+            <span class="code-string">'rgba(25, 118, 210, 0.5)'</span>;
+        
+        <span class="code-comment">// Make follower bigger too</span>
+        cursorFollower.<span class="code-tag">style</span>.transform = 
+            <span class="code-string">'translate(-50%, -50%) scale(1.2)'</span>;
+    });
+    
+    <span class="code-comment">// When mouse leaves element</span>
+    element.<span class="code-function">addEventListener</span>(<span class="code-string">'mouseleave'</span>, () => {
+        <span class="code-comment">// Return to normal size</span>
+        cursor.<span class="code-tag">style</span>.transform = 
+            <span class="code-string">'translate(-50%, -50%) scale(1)'</span>;
+        cursor.<span class="code-tag">style</span>.backgroundColor = 
+            <span class="code-string">'rgba(25, 118, 210, 0.2)'</span>;
+        
+        cursorFollower.<span class="code-tag">style</span>.transform = 
+            <span class="code-string">'translate(-50%, -50%) scale(1)'</span>;
+    });
+});
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCTS PAGE -->
+        <div class="content-wrapper" id="products">
+            <div class="split-container">
+                <div class="left-panel">
+                    <div class="explanation-section">
+                        <h2>🛍️ Products Page JavaScript - Part 1</h2>
+                        
+                        <h3>1️⃣ Get Shopping Cart from Browser Storage</h3>
+                        <p><strong>What is localStorage?</strong> It's like a permanent notepad in your browser that remembers data even after you close the tab.</p>
+                        
+                        <div class="highlight">
+                            <strong>How it works:</strong>
+                            <ul>
+                                <li>Tries to read saved cart from browser</li>
+                                <li>If cart exists, converts it from text to JavaScript array</li>
+                                <li>If no cart exists, returns empty array []</li>
+                            </ul>
+                        </div>
+
+                        <h3>2️⃣ Save Cart to Browser</h3>
+                        <p><strong>What is JSON.stringify?</strong> Converts JavaScript data into text format so it can be saved.</p>
+                        <ul>
+                            <li>Takes cart array</li>
+                            <li>Converts to text (string)</li>
+                            <li>Saves in localStorage with key 'shoppingCart'</li>
+                            <li>Calls updateCartDisplay to refresh screen</li>
+                        </ul>
+
+                        <h3>3️⃣ Add Product to Cart</h3>
+                        <p><strong>Step by step process:</strong></p>
+                        <ul>
+                            <li><strong>Step 1:</strong> Get current cart from storage</li>
+                            <li><strong>Step 2:</strong> Check if product already exists using .find()</li>
+                            <li><strong>Step 3a:</strong> If exists, increase quantity by 1</li>
+                            <li><strong>Step 3b:</strong> If new, add entire product with quantity 1</li>
+                            <li><strong>Step 4:</strong> Save updated cart</li>
+                        </ul>
+
+                        <div class="highlight">
+                            <strong>🎯 Smart Feature:</strong> Doesn't add duplicate items - just increases quantity instead!
+                        </div>
+
+                        <h3>4️⃣ Remove Product from Cart</h3>
+                        <p><strong>Logic explained:</strong></p>
+                        <ul>
+                            <li>Find product in cart using findIndex()</li>
+                            <li>If quantity > 1, decrease by 1</li>
+                            <li>If quantity = 1, remove item completely using splice()</li>
+                            <li>Save changes and update display</li>
+                        </ul>
+
+                        <h3>5️⃣ Update Cart Display</h3>
+                        <p><strong>What this function does:</strong></p>
+                        <ul>
+                            <li>Counts total items using reduce()</li>
+                            <li>Calculates total price</li>
+                            <li>Updates badge number on cart icon</li>
+                            <li>Shows/hides checkout button based on items</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="right-panel">
+                    <div class="code-block">
+<span class="code-comment">// Function to get cart from browser storage</span>
+<span class="code-keyword">function</span> <span class="code-function">getCart</span>() {
+    <span class="code-comment">// Try to read saved cart</span>
+    <span class="code-keyword">const</span> cartJson = localStorage.<span class="code-function">getItem</span>(<span class="code-string">'shoppingCart'</span>);
+    
+    <span class="code-comment">// If cart exists, convert from text to array</span>
+    <span class="code-comment">// If not, return empty array</span>
+    <span class="code-keyword">return</span> cartJson ? <span class="code-tag">JSON</span>.<span class="code-function">parse</span>(cartJson) : [];
+}
+
+<span class="code-comment">// Function to save cart to browser</span>
+<span class="code-keyword">function</span> <span class="code-function">saveCart</span>(cart) {
+    <span class="code-comment">// Convert array to text and save</span>
+    localStorage.<span class="code-function">setItem</span>(
+        <span class="code-string">'shoppingCart'</span>, 
+        <span class="code-tag">JSON</span>.<span class="code-function">stringify</span>(cart)
+    );
+    
+    <span class="code-comment">// Update what user sees on screen</span>
+    <span class="code-function">updateCartDisplay</span>();
+}
+
+<span class="code-comment">// Add product to cart</span>
+<span class="code-keyword">function</span> <span class="code-function">addToCart</span>(productData) {
+    <span class="code-comment">// Get current cart</span>
+    <span class="code-keyword">let</span> cart = <span class="code-function">getCart</span>();
+    
+    <span class="code-comment">// Check if product already in cart</span>
+    <span class="code-keyword">const</span> existingItem = cart.<span class="code-function">find</span>(
+        item => item.id === productData.id
+    );
+    
+    <span class="code-keyword">if</span> (existingItem) {
+        <span class="code-comment">// Product exists - increase quantity</span>
+        existingItem.quantity += <span class="code-number">1</span>;
+    } <span class="code-keyword">else</span> {
+        <span class="code-comment">// New product - add to cart</span>
+        cart.<span class="code-function">push</span>({ 
+            id: productData.id,
+            name: productData.name,
+            price: <span class="code-function">parseFloat</span>(productData.price),
+            image: productData.image,
+            quantity: <span class="code-number">1</span>
+        });
+    }
+    
+    <span class="code-comment">// Save updated cart</span>
+    <span class="code-function">saveCart</span>(cart);
+}
+
+<span class="code-comment">// Remove or decrease quantity</span>
+<span class="code-keyword">function</span> <span class="code-function">removeFromCart</span>(productId) {
+    <span class="code-keyword">let</span> cart = <span class="code-function">getCart</span>();
+    
+    <span class="code-comment">// Find product position in array</span>
+    <span class="code-keyword">const</span> itemIndex = cart.<span class="code-function">findIndex</span>(
+        item => item.id === productId
+    );
+    
+    <span class="code-keyword">if</span> (itemIndex > -<span class="code-number">1</span>) {
+        <span class="code-keyword">if</span> (cart[itemIndex].quantity > <span class="code-number">1</span>) {
+            <span class="code-comment">// Decrease quantity by 1</span>
+            cart[itemIndex].quantity -= <span class="code-number">1</span>;
+        } <span class="code-keyword">else</span> {
+            <span class="code-comment">// Remove completely</span>
+            cart.<span class="code-function">splice</span>(itemIndex, <span class="code-number">1</span>);
+        }
+    }
+    
+    <span class="code-function">saveCart</span>(cart);
+    <span class="code-function">renderCartItems</span>();
+}
+
+<span class="code-comment">// Update cart badge and total</span>
+<span class="code-keyword">function</span> <span class="code-function">updateCartDisplay</span>() {
+    <span class="code-keyword">const</span> cart = <span class="code-function">getCart</span>();
+    
+    <span class="code-comment">// Count total items</span>
+    <span class="code-keyword">const</span> totalItems = cart.<span class="code-function">reduce</span>(
+        (sum, item) => sum + item.quantity, 
+        <span class="code-number">0</span>
+    );
+    
+    <span class="code-comment">// Calculate total price</span>
+    <span class="code-keyword">let</span> totalPrice = cart.<span class="code-function">reduce</span>(
+        (total, item) => total + (item.price * item.quantity), 
+        <span class="code-number">0</span>
+    );
+    
+    <span class="code-comment">// Update badge on cart icon</span>
+    cartCountSpan.textContent = totalItems;
+    
+    <span class="code-comment">// Update price display</span>
+    cartTotalDisplay.textContent = 
+        <span class="code-string">`$${totalPrice.toFixed(2)}`</span>;
+}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div class="content-wrapper" id="contact">
+            <div class="split-container">
+                <div class="left-panel">
+                    <div class="explanation-section">
+                        <h2>📞 Contact Page JavaScript</h2>
+                        
+                        <h3>1️⃣ Find the Form Element</h3>
+                        <p><strong>What is querySelector?</strong> It finds the first element that matches the selector (in this case, 'form').</p>
+                        
+                        <h3>2️⃣ Listen for Form Submission</h3>
+                        <p><strong>What happens when user clicks "Send Message":</strong></p>
+                        <ul>
+                            <li>The submit event is triggered</li>
+                            <li>Our function runs automatically</li>
+                            <li>Parameter (e) contains information about the event</li>
+                        </ul>
+
+                        <h3>3️⃣ Prevent Page Reload</h3>
+                        <div class="highlight">
+                            <strong>e.preventDefault() - Most Important Line!</strong>
+                            <p>By default, forms reload the page when submitted. This line STOPS that from happening, so we can handle submission with JavaScript instead.</p>
+                        </div>
+
+                        <h3>4️⃣ Show Thank You Message</h3>
+                        <p><strong>What alert() does:</strong></p>
+                        <ul>
+                            <li>Shows a popup window with a message</li>
+                            <li>User must click OK to continue</li>
+                            <li>Simple way to give feedback</li>
+                        </ul>
+
+                        <h3>5️⃣ Clear the Form</h3>
+                        <p><strong>What is e.target?</strong> It refers to the form that triggered the event.</p>
+                        <p><strong>What is reset()?</strong> Built-in function that clears all form fields back to empty.</p>
+
+                        <div class="highlight">
+                            <strong>💡 Why clear the form?</strong> Good user experience - shows that message was "sent" and form is ready for a new message.
+                        </div>
+
+                        <h3>6️⃣ Initialize Animations</h3>
+                        <p><strong>AOS.init() setup:</strong></p>
+                        <ul>
+                            <li>Same as home page</li>
+                            <li>Makes contact cards and form fields animate</li>
+                            <li>Creates smooth, professional appearance</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="right-panel">
+                    <div class="code-block">
+<span class="code-comment">// Find the contact form on the page</span>
+<span class="code-keyword">const</span> form = <span class="code-tag">document</span>.<span class="code-function">querySelector</span>(<span class="code-string">'form'</span>);
+
+<span class="code-comment">// Listen for form submission</span>
+form.<span class="code-function">addEventListener</span>(<span class="code-string">'submit'</span>, (e) => {
+    
+    <span class="code-comment">// PREVENT PAGE RELOAD!</span>
+    <span class="code-comment">// This is CRITICAL - without it, page refreshes</span>
+    e.<span class="code-function">preventDefault</span>();
+    
+    <span class="code-comment">// Show success message in popup</span>
+    <span class="code-function">alert</span>(<span class="code-string">'Thank you for your message! We will get back to you soon.'</span>);
+    
+    <span class="code-comment">// Clear all form fields</span>
+    <span class="code-comment">// e.target refers to the form</span>
+    e.target.<span class="code-function">reset</span>();
+});
+
+<span class="code-comment">// Initialize scroll animations</span>
+<span class="code-tag">AOS</span>.<span class="code-function">init</span>({
+    <span class="code-tag">duration</span>: <span class="code-number">1000</span>,  <span class="code-comment">// 1 second animations</span>
+    <span class="code-tag">once</span>: <span class="code-keyword">true</span>,       <span class="code-comment">// Animate once only</span>
+});
+
+<span class="code-comment">// Custom cursor code (same as home page)</span>
+<span class="code-keyword">const</span> cursor = <span class="code-tag">document</span>.<span class="code-function">querySelector</span>(<span class="code-string">'.cursor'</span>);
+<span class="code-keyword">const</span> cursorFollower = <span class="code-tag">document</span>.<span class="code-function">querySelector</span>(<span class="code-string">'.cursor-follower'</span>);
+
+<span class="code-tag">document</span>.<span class="code-function">addEventListener</span>(<span class="code-string">'mousemove'</span>, (e) => {
+    <span class="code-comment">// Update cursor positions</span>
+    cursor.<span class="code-tag">style</span>.left = e.<span class="code-tag">clientX</span> + <span class="code-string">'px'</span>;
+    cursor.<span class="code-tag">style</span>.top = e.<span class="code-tag">clientY</span> + <span class="code-string">'px'</span>;
+    
+    cursorFollower.<span class="code-tag">style</span>.left = e.<span class="code-tag">clientX</span> + <span class="code-string">'px'</span>;
+    cursorFollower.<span class="code-tag">style</span>.top = e.<span class="code-tag">clientY</span> + <span class="code-string">'px'</span>;
+});
+
+<span class="code-comment">// Add hover effects to form elements</span>
+<span class="code-keyword">const</span> hoverElements = <span class="code-tag">document</span>.<span class="code-function">querySelectorAll</span>(
+    <span class="code-string">'input, select, button, label'</span>
+);
+
+hoverElements.<span class="code-function">forEach</span>(element => {
+    <span class="code-comment">// Mouse enter - grow cursor</span>
+    element.<span class="code-function">addEventListener</span>(<span class="code-string">'mouseenter'</span>, () => {
+        cursor.<span class="code-tag">style</span>.transform = 
+            <span class="code-string">'translate(-50%, -50%) scale(1.5)'</span>;
+        cursor.<span class="code-tag">style</span>.backgroundColor = 
+            <span class="code-string">'rgba(25, 118, 210, 0.5)'</span>;
+    });
+    
+    <span class="code-comment">// Mouse leave - return to normal</span>
+    element.<span class="code-function">addEventListener</span>(<span class="code-string">'mouseleave'</span>, () => {
+        cursor.<span class="code-tag">style</span>.transform = 
+            <span class="code-string">'translate(-50%, -50%) scale(1)'</span>;
+        cursor.<span class="code-tag">style</span>.backgroundColor = 
+            <span class="code-string">'rgba(25, 118, 210, 0.2)'</span>;
+    });
+});
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div class="content-wrapper" id="about">
+            <div class="split-container">
+                <div class="left-panel">
+                    <div class="explanation-section">
+                        <h2>ℹ️ About Page JavaScript</h2>
+                        
+                        <h3>1️⃣ Initialize AOS Animations</h3>
+                        <p><strong>Same as other pages:</strong> Sets up scroll-triggered animations for timeline and team cards.</p>
+                        
+                        <div class="highlight">
+                            <strong>Special animations used:</strong>
+                            <ul>
+                                <li><strong>fade-right/left</strong> - Slides in from sides</li>
+                                <li><strong>flip-left</strong> - Flipping card effect</li>
+                                <li><strong>Different delays</strong> - Creates staggered appearance</li>
+                            </ul>
+                        </div>
+
+                        <h3>2️⃣ Custom Cursor Implementation</h3>
+                        <p><strong>Identical to home page:</strong></p>
+                        <ul>
+                            <li>Tracks mouse movement</li>
+                            <li>Updates cursor positions</li>
+                            <li>Adds hover effects to interactive elements</li>
+                        </ul>
+
+                        <h3>3️⃣ Interactive Element Selection</h3>
+                        <p><strong>Elements with hover effects:</strong></p>
+                        <ul>
+                            <li><strong>.story-card</strong> - Vision, mission, passion cards</li>
+                            <li><strong>.timeline-content</strong> - Company history items</li>
+                            <li><strong>.team-card</strong> - Team member profiles</li>
+                            <li><strong>.value-card</strong> - Core values cards</li>
+                            <li><strong>.stat-card</strong> - Statistics counters</li>
+                        </ul>
+
+                        <h3>4️⃣ Hover Animation Loop</h3>
+                        <p><strong>forEach explained:</strong></p>
+                        <ul>
+                            <li>Loops through each selected element</li>
+                            <li>Adds the same hover effects to all of them</li>
+                            <li>Makes code reusable instead of repeating</li>
+                        </ul>
+
+                        <div class="highlight">
+                            <strong>💡 Design Principle:</strong> Write code once, apply to many elements. This is called "DRY" - Don't Repeat Yourself!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-panel">
+                    <div class="code-block">
+<span class="code-comment">// Initialize scroll animations</span>
+<span class="code-tag">AOS</span>.<span class="code-function">init</span>({
+    <span class="code-tag">duration</span>: <span class="code-number">1000</span>,  <span class="code-comment">// Animation speed</span>
+    <span class="code-tag">once</span>: <span class="code-keyword">true</span>,       <span class="code-comment">// Play once only</span>
+});
+
+<span class="code-comment">// Custom Cursor Setup</span>
+<span class="code-keyword">const</span> cursor = <span class="code-tag">document</span>.<span class="code-function">querySelector</span>(<span class="code-string">'.cursor'</span>);
+<span class="code-keyword">const</span> cursorFollower = <span class="code-tag">document</span>.<span class="code-function">querySelector</span>(<span class="code-string">'.cursor-follower'</span>);
+
+<span class="code-comment">// Track mouse movement</span>
+<span class="code-tag">document</span>.<span class="code-function">addEventListener</span>(<span class="code-string">'mousemove'</span>, (e) => {
+    <span class="code-comment">// Update main cursor position</span>
+    cursor.<span class="code-tag">style</span>.left = e.<span class="code-tag">clientX</span> + <span class="code-string">'px'</span>;
+    cursor.<span class="code-tag">style</span>.top = e.<span class="code-tag">clientY</span> + <span class="code-string">'px'</span>;
+    
+    <span class="code-comment">// Update follower cursor position</span>
+    cursorFollower.<span class="code-tag">style</span>.left = e.<span class="code-tag">clientX</span> + <span class="code-string">'px'</span>;
+    cursorFollower.<span class="code-tag">style</span>.top = e.<span class="code-tag">clientY</span> + <span class="code-string">'px'</span>;
+});
+
+<span class="code-comment">// Select all interactive elements</span>
+<span class="code-keyword">const</span> hoverElements = <span class="code-tag">document</span>.<span class="code-function">querySelectorAll</span>(
+    <span class="code-string">'a, button, .story-card, .timeline-content, .team-card, .value-card'</span>
+);
+
+<span class="code-comment">// Apply hover effects to each element</span>
+hoverElements.<span class="code-function">forEach</span>(element => {
+    
+    <span class="code-comment">// When mouse enters element area</span>
+    element.<span class="code-function">addEventListener</span>(<span class="code-string">'mouseenter'</span>, () => {
+        <span class="code-comment">// Grow cursor size</span>
+        cursor.<span class="code-tag">style</span>.transform = 
+            <span class="code-string">'translate(-50%, -50%) scale(1.5)'</span>;
+        cursor.<span class="code-tag">style</span>.backgroundColor = 
+            <span class="code-string">'rgba(25, 118, 210, 0.5)'</span>;
+        cursor.<span class="code-tag">style</span>.borderColor = <span class="code-string">'#1976d2'</span>;
+        
+        <span class="code-comment">// Grow follower circle</span>
+        cursorFollower.<span class="code-tag">style</span>.transform = 
+            <span class="code-string">'translate(-50%, -50%) scale(1.2)'</span>;
+        cursorFollower.<span class="code-tag">style</span>.borderColor = <span class="code-string">'#1976d2'</span>;
+    });
+    
+    <span class="code-comment">// When mouse leaves element area</span>
+    element.<span class="code-function">addEventListener</span>(<span class="code-string">'mouseleave'</span>, () => {
+        <span class="code-comment">// Return to normal size</span>
+        cursor.<span class="code-tag">style</span>.transform = 
+            <span class="code-string">'translate(-50%, -50%) scale(1)'</span>;
+        cursor.<span class="code-tag">style</span>.backgroundColor = 
+            <span class="code-string">'rgba(25, 118, 210, 0.2)'</span>;
+        cursor.<span class="code-tag">style</span>.borderColor = <span class="code-string">'#1976d2'</span>;
+        
+        <span class="code-comment">// Return follower to normal</span>
+        cursorFollower.<span class="code-tag">style</span>.transform = 
+            <span class="code-string">'translate(-50%, -50%) scale(1)'</span>;
+        cursorFollower.<span class="code-tag">style</span>.borderColor = 
+            <span class="code-string">'rgba(25, 118, 210, 0.3)'</span>;
+    });
+});
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHECKOUT PAGE -->
+        <div class="content-wrapper" id="checkout">
+            <div class="split-container">
+                <div class="left-panel">
+                    <div class="explanation-section">
+                        <h2>💳 Checkout Page JavaScript - Part 1</h2>
+                        
+                        <h3>1️⃣ Initialize AOS Animations</h3>
+                        <p><strong>Specific settings for checkout:</strong></p>
+                        <ul>
+                            <li><strong>duration: 1000</strong> - Standard speed</li>
+                            <li><strong>once: true</strong> - Animate once</li>
+                            <li><strong>offset: 100</strong> - Start animation 100px before element appears</li>
+                        </ul>
+
+                        <h3>2️⃣ Wait for Page to Load</h3>
+                        <p><strong>What is DOMContentLoaded?</strong> It's an event that fires when HTML is fully loaded and ready.</p>
+                        
+                        <div class="highlight">
+                            <strong>Why wait?</strong> We need to make sure all form elements exist before we try to access them. Otherwise, JavaScript might run too early and fail.
+                        </div>
+
+                        <h3>3️⃣ Select Form Elements</h3>
+                        <p><strong>getElementById explained:</strong> Finds ONE specific element by its ID attribute.</p>
+                        
+                        <p><strong>Elements we're selecting:</strong></p>
+                        <ul>
+                            <li><strong>checkout-form</strong> - The main form</li>
+                            <li><strong>shipping-amount</strong> - Where shipping cost displays</li>
+                            <li><strong>tax-amount</strong> - Where tax displays</li>
+                            <li><strong>total-amount</strong> - Where total displays</li>
+                            <li><strong>message-box</strong> - Where success/error messages show</li>
+                        </ul>
+
+                        <h3>4️⃣ Define Price Constants</h3>
+                        <p><strong>Why store prices in cents?</strong> Avoids decimal math errors! $18.97 becomes 1897 cents.</p>
+                        
+                        <ul>
+                            <li><strong>SUBTOTAL_CENTS</strong> - Base price in cents (189700 = $1,897.00)</li>
+                            <li><strong>TAX_RATE</strong> - 8% tax (0.08)</li>
+                            <li><strong>SHIPPING_RATES</strong> - Object with standard ($5) and express ($19.99) options</li>
+                        </ul>
+
+                        <div class="highlight">
+                            <strong>🎯 Pro Tip:</strong> Using cents for calculations prevents rounding errors like 0.1 + 0.2 = 0.30000000004
+                        </div>
+
+                        <h3>5️⃣ Format Currency Function</h3>
+                        <p><strong>What this does:</strong> Converts cents back to dollar format with exactly 2 decimal places.</p>
+                        <ul>
+                            <li>Takes number in cents (1897)</li>
+                            <li>Divides by 100 (18.97)</li>
+                            <li>Formats with $ sign and 2 decimals ($18.97)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="right-panel">
+                    <div class="code-block">
+<span class="code-comment">// Initialize animations with offset</span>
+<span class="code-tag">AOS</span>.<span class="code-function">init</span>({
+    <span class="code-tag">duration</span>: <span class="code-number">1000</span>,
+    <span class="code-tag">once</span>: <span class="code-keyword">true</span>,
+    <span class="code-tag">offset</span>: <span class="code-number">100</span>  <span class="code-comment">// Start 100px early</span>
+});
+
+<span class="code-comment">// Wait for page to fully load</span>
+<span class="code-tag">document</span>.<span class="code-function">addEventListener</span>(<span class="code-string">'DOMContentLoaded'</span>, () => {
+    
+    <span class="code-comment">// Select form and display elements</span>
+    <span class="code-keyword">const</span> form = <span class="code-tag">document</span>.<span class="code-function">getElementById</span>(<span class="code-string">'checkout-form'</span>);
+    <span class="code-keyword">const</span> shippingRadios = <span class="code-tag">document</span>.<span class="code-function">querySelectorAll</span>(
+        <span class="code-string">'input[name="shipping-method"]'</span>
+    );
+    <span class="code-keyword">const</span> shippingAmountElement = 
+        <span class="code-tag">document</span>.<span class="code-function">getElementById</span>(<span class="code-string">'shipping-amount'</span>);
+    <span class="code-keyword">const</span> taxAmountElement = 
+        <span class="code-tag">document</span>.<span class="code-function">getElementById</span>(<span class="code-string">'tax-amount'</span>);
+    <span class="code-keyword">const</span> totalAmountElement = 
+        <span class="code-tag">document</span>.<span class="code-function">getElementById</span>(<span class="code-string">'total-amount'</span>);
+    <span class="code-keyword">const</span> messageBox = 
+        <span class="code-tag">document</span>.<span class="code-function">getElementById</span>(<span class="code-string">'message-box'</span>);
+    
+    <span class="code-comment">// Define prices in CENTS (avoids decimal errors)</span>
+    <span class="code-keyword">const</span> SUBTOTAL_CENTS = <span class="code-number">189700</span>; <span class="code-comment">// $1,897.00</span>
+    <span class="code-keyword">const</span> TAX_RATE = <span class="code-number">0.08</span>;          <span class="code-comment">// 8% tax</span>
+    <span class="code-keyword">const</span> SHIPPING_RATES = {
+        <span class="code-string">'standard'</span>: <span class="code-number">500</span>,    <span class="code-comment">// $5.00 in cents</span>
+        <span class="code-string">'express'</span>: <span class="code-number">1999</span>     <span class="code-comment">// $19.99 in cents</span>
+    };
+
+    <span class="code-comment">// Convert cents to dollar format</span>
+    <span class="code-keyword">const</span> <span class="code-function">formatCurrency</span> = (cents) => 
+        <span class="code-string">`${(cents / 100).toFixed(2)}`</span>;
+    
+    <span class="code-comment">// Function to update all prices</span>
+    <span class="code-keyword">const</span> <span class="code-function">updateTotals</span> = () => {
+        <span class="code-comment">// Get selected shipping method</span>
+        <span class="code-keyword">const</span> selectedShipping = <span class="code-tag">document</span>
+            .<span class="code-function">querySelector</span>(<span class="code-string">'input[name="shipping-method"]:checked'</span>)
+            .value;
+        
+        <span class="code-comment">// Get shipping cost</span>
+        <span class="code-keyword">const</span> shippingCents = SHIPPING_RATES[selectedShipping];
+        
+        <span class="code-comment">// Calculate tax (8% of subtotal)</span>
+        <span class="code-keyword">const</span> taxCents = <span class="code-tag">Math</span>.<span class="code-function">round</span>(SUBTOTAL_CENTS * TAX_RATE);
+        
+        <span class="code-comment">// Calculate total</span>
+        <span class="code-keyword">const</span> totalCents = SUBTOTAL_CENTS + shippingCents + taxCents;
+
+        <span class="code-comment">// Animate numbers before changing</span>
+        shippingAmountElement.<span class="code-tag">style</span>.transform = <span class="code-string">'scale(1.1)'</span>;
+        taxAmountElement.<span class="code-tag">style</span>.transform = <span class="code-string">'scale(1.1)'</span>;
+        totalAmountElement.<span class="code-tag">style</span>.transform = <span class="code-string">'scale(1.1)'</span>;
+        
+        <span class="code-comment">// Wait 150ms then update and return to normal</span>
+        <span class="code-function">setTimeout</span>(() => {
+            <span class="code-comment">// Update displayed values</span>
+            shippingAmountElement.textContent = 
+                <span class="code-function">formatCurrency</span>(shippingCents);
+            taxAmountElement.textContent = 
+                <span class="code-function">formatCurrency</span>(taxCents);
+            totalAmountElement.textContent = 
+                <span class="code-function">formatCurrency</span>(totalCents);
+            
+            <span class="code-comment">// Return to normal size</span>
+            shippingAmountElement.<span class="code-tag">style</span>.transform = <span class="code-string">'scale(1)'</span>;
+            taxAmountElement.<span class="code-tag">style</span>.transform = <span class="code-string">'scale(1)'</span>;
+            totalAmountElement.<span class="code-tag">style</span>.transform = <span class="code-string">'scale(1)'</span>;
+        }, <span class="code-number">150</span>);
+    };
+                    </div>
+                </div>
+            </div>
+
+            <div class="split-container">
+                <div class="left-panel">
+                    <div class="explanation-section">
+                        <h2>💳 Checkout Page JavaScript - Part 2</h2>
+                        
+                        <h3>6️⃣ Listen for Shipping Changes</h3>
+                        <p><strong>What this does:</strong> Whenever user clicks a different shipping option, recalculate total.</p>
+                        
+                        <div class="highlight">
+                            <strong>Event: 'change'</strong> - Fires when radio button selection changes
+                        </div>
+
+                        <h3>7️⃣ Credit Card Number Formatting</h3>
+                        <p><strong>Step-by-step process:</strong></p>
+                        <ul>
+                            <li><strong>Step 1:</strong> Get what user typed</li>
+                            <li><strong>Step 2:</strong> Remove all spaces with .replace()</li>
+                            <li><strong>Step 3:</strong> Split into groups of 4 digits</li>
+                            <li><strong>Step 4:</strong> Join groups with spaces</li>
+                            <li><strong>Step 5:</strong> Put back into input field</li>
+                        </ul>
+                        
+                        <p><strong>Example:</strong> User types "1234567890123456" → Becomes "1234 5678 9012 3456"</p>
+
+                        <h3>8️⃣ Expiry Date Formatting</h3>
+                        <p><strong>What .replace(/\D/g, '') does:</strong></p>
+                        <ul>
+                            <li><strong>/\D/g</strong> - Regular expression meaning "all non-digits"</li>
+                            <li>Removes any slashes, letters, spaces user types</li>
+                            <li>Keeps only numbers</li>
+                        </ul>
+                        
+                        <p><strong>Then adds slash automatically:</strong></p>
+                        <ul>
+                            <li>If 2+ digits typed, insert "/" after first 2</li>
+                            <li>Example: "1225" becomes "12/25"</li>
+                        </ul>
+
+                        <div class="highlight">
+                            <strong>💡 User Experience:</strong> Auto-formatting makes forms easier to fill. User doesn't need to think about spacing or slashes!
+                        </div>
+
+                        <h3>9️⃣ Form Submission Handler</h3>
+                        <p><strong>What happens when clicking "Place Order":</strong></p>
+                        <ul>
+                            <li><strong>e.preventDefault()</strong> - Stop page reload</li>
+                            <li><strong>form.checkValidity()</strong> - Built-in HTML5 validation check</li>
+                            <li>If valid: Show processing message → Show success after 2 seconds</li>
+                            <li>If invalid: Show error message</li>
+                        </ul>
+
+                        <h3>🔟 Simulated Order Processing</h3>
+                        <p><strong>What setTimeout does:</strong> Waits specified milliseconds before running code.</p>
+                        
+                        <ul>
+                            <li>Shows "Processing..." immediately</li>
+                            <li>Waits 2000ms (2 seconds)</li>
+                            <li>Then shows "Order successful!" message</li>
+                            <li>Creates realistic feeling of server processing</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="right-panel">
+                    <div class="code-block">
+    <span class="code-comment">// Listen for shipping method changes</span>
+    shippingRadios.<span class="code-function">forEach</span>(radio => {
+        radio.<span class="code-function">addEventListener</span>(<span class="code-string">'change'</span>, updateTotals);
+    });
+
+    <span class="code-comment">// Auto-format credit card number</span>
+    <span class="code-keyword">const</span> cardNumberInput = 
+        <span class="code-tag">document</span>.<span class="code-function">getElementById</span>(<span class="code-string">'card-number'</span>);
+    
+    cardNumberInput.<span class="code-function">addEventListener</span>(<span class="code-string">'input'</span>, (e) => {
+        <span class="code-comment">// Remove all spaces</span>
+        <span class="code-keyword">let</span> value = e.target.value.<span class="code-function">replace</span>(/\s/g, <span class="code-string">''</span>);
+        
+        <span class="code-comment">// Split into groups of 4</span>
+        <span class="code-keyword">let</span> formattedValue = value.<span class="code-function">match</span>(/.<span class="code-tag">{1,4}</span>/g)
+            ?.<span class="code-function">join</span>(<span class="code-string">' '</span>) || value;
+        
+        <span class="code-comment">// Update input with formatted value</span>
+        e.target.value = formattedValue;
+    });
+
+    <span class="code-comment">// Auto-format expiry date MM/YY</span>
+    <span class="code-keyword">const</span> expiryInput = 
+        <span class="code-tag">document</span>.<span class="code-function">getElementById</span>(<span class="code-string">'expiry-date'</span>);
+    
+    expiryInput.<span class="code-function">addEventListener</span>(<span class="code-string">'input'</span>, (e) => {
+        <span class="code-comment">// Keep only digits</span>
+        <span class="code-keyword">let</span> value = e.target.value.<span class="code-function">replace</span>(/\D/g, <span class="code-string">''</span>);
+        
+        <span class="code-comment">// Add slash after 2 digits</span>
+        <span class="code-keyword">if</span> (value.length >= <span class="code-number">2</span>) {
+            value = value.<span class="code-function">slice</span>(<span class="code-number">0</span>, <span class="code-number">2</span>) + <span class="code-string">'/'</span> + 
+                    value.<span class="code-function">slice</span>(<span class="code-number">2</span>, <span class="code-number">4</span>);
+        }
+        
+        e.target.value = value;
+    });
+
+    <span class="code-comment">// Handle form submission</span>
+    form.<span class="code-function">addEventListener</span>(<span class="code-string">'submit'</span>, (e) => {
+        <span class="code-comment">// Prevent page reload</span>
+        e.<span class="code-function">preventDefault</span>();
+        
+        <span class="code-comment">// Clear previous messages</span>
+        messageBox.classList.<span class="code-function">remove</span>(
+            <span class="code-string">'hidden'</span>, <span class="code-string">'text-red-500'</span>, <span class="code-string">'text-green-600'</span>
+        );
+        
+        <span class="code-comment">// Check if all required fields filled</span>
+        <span class="code-keyword">if</span> (form.<span class="code-function">checkValidity</span>()) {
+            <span class="code-comment">// Show processing message</span>
+            messageBox.classList.<span class="code-function">add</span>(<span class="code-string">'text-blue-600'</span>);
+            messageBox.textContent = 
+                <span class="code-string">"Processing order, please wait..."</span>;
+
+            <span class="code-comment">// Simulate server processing (2 seconds)</span>
+            <span class="code-function">setTimeout</span>(() => {
+                <span class="code-comment">// Show success message</span>
+                messageBox.classList.<span class="code-function">remove</span>(<span class="code-string">'text-blue-600'</span>);
+                messageBox.classList.<span class="code-function">add</span>(<span class="code-string">'text-green-600'</span>);
+                messageBox.textContent = 
+                    <span class="code-string">'✅ Order successfully placed!'</span>;
+                
+                <span class="code-comment">// Animate message</span>
+                messageBox.<span class="code-tag">style</span>.transform = <span class="code-string">'scale(1.05)'</span>;
+                <span class="code-function">setTimeout</span>(() => {
+                    messageBox.<span class="code-tag">style</span>.transform = <span class="code-string">'scale(1)'</span>;
+                }, <span class="code-number">200</span>);
+            }, <span class="code-number">2000</span>); 
+
+        } <span class="code-keyword">else</span> {
+            <span class="code-comment">// Show error message</span>
+            messageBox.classList.<span class="code-function">add</span>(<span class="code-string">'text-red-500'</span>);
+            messageBox.textContent = 
+                <span class="code-string">'❌ Please fill out all required fields.'</span>;
+            messageBox.classList.<span class="code-function">remove</span>(<span class="code-string">'hidden'</span>);
+        }
+    });
+
+    <span class="code-comment">// Add smooth transition to price elements</span>
+    [shippingAmountElement, taxAmountElement, totalAmountElement]
+        .<span class="code-function">forEach</span>(el => {
+            el.<span class="code-tag">style</span>.transition = <span class="code-string">'transform 0.2s ease'</span>;
+        });
+
+    <span class="code-comment">// Initialize totals on page load</span>
+    <span class="code-function">updateTotals</span>();
+});
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation between pages
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const contentWrappers = document.querySelectorAll('.content-wrapper');
+
+        navButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all
+                navButtons.forEach(btn => btn.classList.remove('active'));
+                contentWrappers.forEach(wrapper => wrapper.classList.remove('active'));
+
+                // Add active to clicked
+                button.classList.add('active');
+
+                // Show corresponding content
+                const pageId = button.getAttribute('data-page');
+                document.getElementById(pageId).classList.add('active');
+
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
